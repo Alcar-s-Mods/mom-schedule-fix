@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- Mod Menu can now tell you when a new version of Schedule Fix is out, with links to its GitHub and Nexus Mods pages.
+- The README links the Nexus Mods page.
+- No change to how mages behave.
+
 ## 1.0.0 (first release)
 
 For Mind Over Magic v1.0.546.

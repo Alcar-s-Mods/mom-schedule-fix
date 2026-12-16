@@ -3,10 +3,8 @@ using UnityEngine;
 namespace ScheduleFix
 {
     /// <summary>
-    /// A small on-screen notice shown when the game version is not one the mod was tested on.
-    /// Drawn with Unity's IMGUI from our own object instead of the game's UI classes, so it keeps
-    /// working after the game changes. Dismissing it is remembered per game version, so players see
-    /// it once for each new game version instead of on every launch.
+    /// An on-screen notice (Unity IMGUI) shown on a game version the mod was not tested on.
+    /// Dismissing it is remembered per game version.
     /// </summary>
     internal class VersionNotice : MonoBehaviour
     {
@@ -47,7 +45,7 @@ namespace ScheduleFix
             float height = Padding + textHeight + ButtonGap + ButtonHeight + Padding;
             var area = new Rect((Screen.width - Width) / 2f, Top, Width, height);
 
-            GUI.depth = -1000; // above the game's own IMGUI, if any
+            GUI.depth = -1000;
             GUI.Box(area, GUIContent.none, _boxStyle);
             GUI.Label(new Rect(area.x + Padding, area.y + Padding, textWidth, textHeight), _message, _textStyle);
 
@@ -59,7 +57,7 @@ namespace ScheduleFix
             }
         }
 
-        // GUI.skin is only valid inside OnGUI, so the styles are built on the first call.
+        // Styles are built on the first OnGUI call.
         private void CreateStyles()
         {
             _backgroundTexture = new Texture2D(1, 1) { hideFlags = HideFlags.HideAndDontSave };

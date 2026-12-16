@@ -6,10 +6,8 @@ using Model;
 namespace ScheduleFix.Patches
 {
     /// <summary>
-    /// The core fix. The game offers ordinary work errands at any hour; only classes, lectures and
-    /// dining check the schedule. This postfix on BaseErrandComponent.BaseIsAvailable reports an
-    /// ordinary work errand as unavailable to a mage whose current hour is Sleeping, Eating or
-    /// Recreation (each can be switched off in the settings), so they fall back to the game's idle.
+    /// Postfix on BaseErrandComponent.BaseIsAvailable: reports an ordinary work errand as unavailable
+    /// to a mage whose current hour is a blocked one (Sleeping, Eating or Recreation, per the settings).
     /// </summary>
     [HarmonyPatch(typeof(BaseErrandComponent), nameof(BaseErrandComponent.BaseIsAvailable))]
     internal static class BlockWorkDuringScheduledHours
@@ -29,11 +27,9 @@ namespace ScheduleFix.Patches
             }
         }
 
-        // Kept out of line so that a missing game member fails here, inside the try above (see README).
         [MethodImpl(MethodImplOptions.NoInlining)]
         private static bool ShouldBlock(BaseErrandComponent errand, Entity worker, JobTypePriority jobTypePriority)
         {
-            // Cheapest test first: outside blocked hours (most of the day) this is one cached lookup.
             if (!ScheduleRules.ShouldStayOffWork(worker))
                 return false;
             if (!IsOrdinaryWork(errand) || worker.HasComponent<DraftedComponent>())
@@ -41,14 +37,14 @@ namespace ScheduleFix.Patches
             if (IsEmergencyForThisMage(errand, jobTypePriority))
                 return false;
 
-            if (Settings.DebugLogging.Value) // build the string only when it will be logged
+            if (Settings.DebugLogging.Value)
                 Plugin.Log.LogDebug($"Blocked {errand.GetType().Name} for entity {worker.EntityId} during {ScheduleRules.CurrentBlock(worker)}.");
             return true;
         }
 
         /// <summary>
         /// A plain job: default priority, scheduled as "Tasks", satisfies no need, not a system
-        /// emergency and not combat. Sleeping, eating, recreation, classes, breaks and emergencies all fail this.
+        /// emergency and not combat.
         /// </summary>
         private static bool IsOrdinaryWork(BaseErrandComponent errand)
         {
@@ -61,10 +57,8 @@ namespace ScheduleFix.Patches
         }
 
         /// <summary>
-        /// The two ways the player marks work as an emergency. The game ranks both above a scheduled
-        /// need (ErrandUtils sort keys 4 and 5), so they wake a sleeping mage in vanilla and must here too:
-        /// the mage's own priority for this job type set to Emergency, or the job's target (or its
-        /// placemarker) given the emergency priority, as on a Fog Incarnation hunt.
+        /// True when the player marked this work as an emergency: the mage's priority for the job type
+        /// is Emergency, or the job's target (or its placemarker) has the emergency priority.
         /// </summary>
         private static bool IsEmergencyForThisMage(BaseErrandComponent errand, JobTypePriority jobTypePriority)
         {

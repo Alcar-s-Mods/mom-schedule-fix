@@ -1,15 +1,13 @@
 namespace ScheduleFix
 {
     /// <summary>
-    /// Display hints for in-game settings menus, attached to a setting as a ConfigDescription tag.
-    /// This follows the BepInEx ConfigurationManager convention: menus find the class by its name and
-    /// read these fields by reflection, so no reference to any menu mod is needed. Only the fields
-    /// this mod uses are declared; unset (null) fields leave the menu's default behaviour.
+    /// Display hints for in-game settings menus (BepInEx ConfigurationManager convention), attached
+    /// to a setting as a ConfigDescription tag. Unset (null) fields keep the menu's default.
     /// </summary>
-#pragma warning disable 0649 // assigned through object initialisers, read by menus via reflection
+#pragma warning disable 0649 // fields are read by menus via reflection
     internal sealed class ConfigurationManagerAttributes
     {
-        /// <summary>false hides the setting from the menu (for values the mod manages itself).</summary>
+        /// <summary>false hides the setting from the menu .</summary>
         public bool? Browsable;
 
         /// <summary>true shows the setting only when the menu's "advanced settings" option is on.</summary>

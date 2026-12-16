@@ -6,10 +6,8 @@ using Model;
 namespace ScheduleFix.Patches
 {
     /// <summary>
-    /// Settings.StayInBedUntilSleepEnds (on by default). The game ends sleep the moment
-    /// rest reaches 100%, even mid-way through the Sleeping hours. This postfix on
-    /// SleepBehavior.Process turns that "completed" back into "still sleeping" until the hours end,
-    /// unless the player has queued an order for the mage.
+    /// Postfix on SleepBehavior.Process (Settings.StayInBedUntilSleepEnds): while the Sleeping hours
+    /// last, a completed sleep stays in progress, unless the player has queued an order for the mage.
     /// </summary>
     [HarmonyPatch(typeof(SleepBehavior), nameof(SleepBehavior.Process))]
     internal static class StayInBed
@@ -30,7 +28,6 @@ namespace ScheduleFix.Patches
             }
         }
 
-        // Kept out of line so that a missing game member fails here, inside the try above (see README).
         [MethodImpl(MethodImplOptions.NoInlining)]
         private static bool ShouldKeepSleeping(SleepBehavior sleep)
         {
@@ -39,7 +36,7 @@ namespace ScheduleFix.Patches
                 return false;
             if (mage.TryGetComponent<PlayerErrandComponent>(out var orders) && orders.Count() > 0)
                 return false;
-            // Same cached answer the other patches use (the game's own IsActiveForWorker re-walks every schedule).
+            // Cached answer shared with the other patches.
             return ScheduleRules.CurrentBlock(mage) == ScheduleType.Sleeping && ScheduleRules.ShouldStayOffWork(mage);
         }
     }

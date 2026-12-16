@@ -54,8 +54,7 @@ namespace ScheduleFix
         }
 
         /// <summary>
-        /// Applies one patch class on its own, so a game update that renames one method only
-        /// disables that patch instead of the whole mod.
+        /// Applies one patch class. On failure, logs an error and leaves that patch disabled.
         /// </summary>
         private bool TryApply(Type patchClass)
         {
@@ -74,8 +73,7 @@ namespace ScheduleFix
         }
 
         /// <summary>
-        /// The mod stays off on a game version it has not been tested on, unless the player opts in
-        /// with Settings.RunOnUntestedGameVersion.
+        /// True on a tested game version, or on an untested one when Settings.RunOnUntestedGameVersion is on.
         /// </summary>
         private static bool GameVersionAllowed()
         {
@@ -107,8 +105,7 @@ namespace ScheduleFix
         }
 
         /// <summary>
-        /// Logs an error the first time it happens in a given place, then stays quiet. Patches run on
-        /// both the simulation thread and the main thread, hence the lock (this path is rare).
+        /// Logs an error the first time it happens in a given place. Thread-safe.
         /// </summary>
         internal static void ReportErrorOnce(string where, Exception e)
         {

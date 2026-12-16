@@ -5,25 +5,17 @@ using Model;
 namespace ScheduleFix
 {
     /// <summary>
-    /// Answers "should this mage stay off work right now?". That is the case when the current block
-    /// is a blocked one (Sleeping, Eating or Recreation) and, unless the player turned it off, the
-    /// next different block is not Tasks or Classes: if work comes next anyway, there is no point
-    /// keeping the mage near their bedroom.
+    /// Answers "should this mage stay off work right now?": true when the current block is a blocked
+    /// one (Sleeping, Eating or Recreation) and, unless the player turned that option off, the next
+    /// different block is not Tasks or Classes.
     ///
-    /// The game's schedule lookup walks every schedule and group on each call, and the errand patch
-    /// runs for every errand a mage considers, so the answer is cached per mage for the current sim
-    /// frame.
-    ///
-    /// Threads: the game runs its simulation on a background thread ("Sim Processing Thread"), while
-    /// the selected-mage errand panel enumerates errands on Unity's main thread, so the patched
-    /// methods can run on both at once. The cache is therefore per thread ([ThreadStatic]); that keeps
-    /// the hot path lock-free.
+    /// Answers are cached per mage per sim frame, in a separate cache for each thread (the simulation
+    /// thread and Unity's main thread).
     /// </summary>
     internal static class ScheduleRules
     {
         private const int HoursPerDay = 24;
-        // Entries from destroyed or departed mages are never removed one by one; the whole cache is
-        // dropped instead once it grows past any realistic school size.
+        // The cache is cleared when it reaches this size.
         private const int MaxCacheEntries = 4096;
 
         private struct CachedAnswer
@@ -34,8 +26,7 @@ namespace ScheduleFix
         }
 
         [ThreadStatic] private static Dictionary<uint, CachedAnswer> t_cache;
-        // Loading a save creates a new Simulation whose frame counter and entity ids can repeat the
-        // old ones, so the cache is dropped whenever the instance changes.
+        // The cache is cleared when the Simulation instance changes (a save was loaded).
         [ThreadStatic] private static Simulation t_cachedSimulation;
 
         public static bool IsMage(Entity entity)
@@ -44,9 +35,7 @@ namespace ScheduleFix
         }
 
         /// <summary>
-        /// The hot-path check. Once a mage's answer for the current frame is cached this is one
-        /// dictionary lookup; the mage check, dungeon-run check and schedule scan run at most once per
-        /// mage per frame.
+        /// True when the mod is on and this mage should stay off work now (cached per frame).
         /// </summary>
         public static bool ShouldStayOffWork(Entity entity)
         {

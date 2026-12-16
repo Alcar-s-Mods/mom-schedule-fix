@@ -18,9 +18,8 @@ namespace ScheduleFix
     }
 
     /// <summary>
-    /// The mod's options, stored in BepInEx\config\com.alcar.mom.schedulefix.cfg. The section and key
-    /// names are the file format and must not change; what players see in a settings menu comes from
-    /// the display hints (name, group, order) and the descriptions, written for players.
+    /// The mod's options, stored in BepInEx\config\com.alcar.mom.schedulefix.cfg. Section and key
+    /// names are the file format; menus show the display hints (name, group, order) and menu texts.
     /// </summary>
     internal static class Settings
     {
@@ -41,10 +40,8 @@ namespace ScheduleFix
 
         public static void Bind(ConfigFile config)
         {
-            // Order: higher numbers are listed first within a group.
-            // Each visible setting has two texts: the menu text, shown as a tooltip next to a checkbox
-            // or list in an in-game settings menu, and the file text, written above the setting in the
-            // .cfg for players who edit it by hand.
+            // Order: higher numbers are listed first within a group. Menu text: the tooltip in an
+            // in-game settings menu. File text: the comment above the setting in the .cfg.
             Enabled = config.Bind("General", "Enabled", true, Shown(
                 "Enable Schedule Fix", GroupGeneral, 100,
                 menu: "Untick to turn the whole mod off. Mages then behave as in the normal game.",

@@ -6,15 +6,14 @@ using Model;
 namespace ScheduleFix.Patches
 {
     /// <summary>
-    /// Keeps idle mages close during a blocked hour. The game's idle wandering can pick a spot
-    /// anywhere on the map; this prefix on the private IdleBehavior.Move picks a spot inside the
-    /// current room (IdleMode.SameArea) or inside the room with the mage's own bed (IdleMode.Bedroom).
-    /// When there is no such room or no free spot, the game's own movement runs.
+    /// Prefix on the private IdleBehavior.Move: during a blocked hour, picks the idle spot inside the
+    /// current room (IdleMode.SameArea) or the room with the mage's bed (IdleMode.Bedroom). With no
+    /// such room or no free spot, the game's own movement runs.
     /// </summary>
     [HarmonyPatch(typeof(IdleBehavior), "Move", typeof(Simulation), typeof(BehaviorStackComponent), typeof(Cell))]
     internal static class IdleNearby
     {
-        // The game's own idle code looks at heights 0..7 within a room.
+        // Heights searched within a room (as the game's idle code).
         private const int RoomHeightCells = 8;
 
         /// <returns>true to run the game's own Move, false when this patch already chose a spot.</returns>
@@ -34,7 +33,6 @@ namespace ScheduleFix.Patches
             }
         }
 
-        // Kept out of line so that a missing game member fails here, inside the try above (see README).
         [MethodImpl(MethodImplOptions.NoInlining)]
         private static bool TryMoveNearby(IdleBehavior idle, Simulation simulation, BehaviorStackComponent behaviorComponent,
             Cell workerCell, ref BehaviorStatus result)
@@ -52,7 +50,7 @@ namespace ScheduleFix.Patches
             if (spot == null)
                 return false;
 
-            // Walking to another room is a real trip; the game also waits for those to finish.
+            // A walk to another room waits until it finishes.
             bool walkingElsewhere = !ReferenceEquals(targetRoom, currentRoom);
             var flags = PathToBehavior.Flags.SetFacingAfterMove;
             if (walkingElsewhere)

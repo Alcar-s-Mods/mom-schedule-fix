@@ -2,6 +2,8 @@
 
 **Your mages stay close to home when it's time to sleep, eat or relax, instead of running off across the map to do chores.**
 
+Download: [GitHub Releases](../../releases) · [Nexus Mods](https://www.nexusmods.com/mindovermagic/mods/9)
+
 > **Works with [Mod Menu](https://github.com/Alcar-s-Mods/mom-mod-menu):** change these settings in game, in the Mods tab of the Settings window.
 
 ## What it does
@@ -45,7 +47,7 @@ Schedule Fix doesn't add anything to your save files. You can add it to an exist
 3. **Start the game once**, wait for the main menu, then quit. This lets BepInEx set itself up.
 <!-- /shared:install-bepinex -->
 
-4. **Install Schedule Fix.** Download `ScheduleFix-<version>.zip` from the [Releases](../../releases) page and unzip it into your game folder. It puts the mod at `BepInEx\plugins\ScheduleFix\ScheduleFix.dll`.
+4. **Install Schedule Fix.** Download `ScheduleFix-<version>.zip` from the [Releases](../../releases) page or from [Nexus Mods](https://www.nexusmods.com/mindovermagic/mods/9), and unzip it into your game folder. It puts the mod at `BepInEx\plugins\ScheduleFix\ScheduleFix.dll`.
 5. **Play!** The mod is on as soon as you start the game.
 
 **To uninstall:** delete the folder `<game folder>\BepInEx\plugins\ScheduleFix`. To remove BepInEx as well, delete `winhttp.dll`, `doorstop_config.ini`, `.doorstop_version`, `changelog.txt` and the `BepInEx` folder from the game folder. (Steam's "Verify integrity of game files" doesn't remove these.)
@@ -130,7 +132,7 @@ I have coding experience, and I use AI (Anthropic's Claude) extensively when cre
 
 All of my Mind Over Magic mods work together and are designed to be changed in game through Mod Menu.
 
-- **[Mod Menu](https://github.com/Alcar-s-Mods/mom-mod-menu)**: change any mod's settings in game, from a new Mods tab in the game's Settings window.
+- **[Mod Menu](https://github.com/Alcar-s-Mods/mom-mod-menu)** ([Nexus Mods](https://www.nexusmods.com/mindovermagic/mods/8)): change any mod's settings in game, from a new Mods tab in the game's Settings window.
 <!-- /shared:other-mods -->
 
 <!-- shared:credits-license -->
