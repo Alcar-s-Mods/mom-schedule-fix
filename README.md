@@ -132,6 +132,7 @@ I have coding experience, and I use AI (Anthropic's Claude) extensively when cre
 
 All of my Mind Over Magic mods work together and are designed to be changed in game through Mod Menu.
 
+- **[Emergency Task Priority](https://github.com/Alcar-s-Mods/mom-emergency-task-priority)**: adds Emergency (!!) to Task Priority, so any task can be rushed without waking sleeping mages.
 - **[Storage Manager](https://github.com/Alcar-s-Mods/mom-storage-manager)** ([Nexus Mods](https://www.nexusmods.com/mindovermagic/mods/10)): name your chests, see which are full or overallocated, and manage every chest and item from one Storage window.
 - **[Mod Menu](https://github.com/Alcar-s-Mods/mom-mod-menu)** ([Nexus Mods](https://www.nexusmods.com/mindovermagic/mods/8)): change any mod's settings in game, from a new Mods tab in the game's Settings window.
 <!-- /shared:other-mods -->
